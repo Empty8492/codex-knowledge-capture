@@ -65,6 +65,18 @@ Copy-Item `
 
 旧配置没有 `writeMode` 时保持 `explicit_only`，避免升级后意外写入。
 
+## 笔记文件名
+
+新建 Obsidian 笔记使用稳定主题名，不添加日期或时间前缀：
+
+```text
+LenxTool 本地计划窗口幂等与崩溃恢复.md
+```
+
+创建和更新时间保存在 YAML 的 `created`、`updated` 属性中。同名时使用项目、组件、场景或结论等语义限定词；不使用日期、随机数或无意义序号规避冲突。
+
+升级技能不会自动重命名已有的日期前缀笔记，以免破坏双向链接和外部引用。历史文件名迁移应作为单独任务执行。
+
 ## 验证配置
 
 ```powershell
@@ -89,6 +101,8 @@ $knowledge-capture 初始化当前项目知识
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File .\tests\resolve-vault.tests.ps1
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\tests\skill-contract.tests.ps1
 ```
 
 技能结构可使用 Codex 自带 `skill-creator` 的 `quick_validate.py` 校验。

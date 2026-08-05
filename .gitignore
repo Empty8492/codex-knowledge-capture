@@ -1,0 +1,15 @@
+# Machine-local configuration and secrets
+knowledge-capture.json
+*.local.json
+.env
+.env.*
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary test artifacts
+*.tmp
+TestResults/

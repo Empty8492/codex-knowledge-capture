@@ -1,0 +1,16 @@
+version: 3
+project:
+  name: "{{PROJECT_NAME}}"
+  summary: "{{PROJECT_SUMMARY}}"
+knowledge:
+  directory: "cairn"
+  language: "zh"
+  maintenance: "agents_opt_in"
+capture:
+  mode: "automatic_after_substantive_work"
+  preflight_retrieval: true
+  include_agent_findings: true
+  writer: "root_agent"
+graduation:
+  provider: "obsidian"
+  profile: "default"

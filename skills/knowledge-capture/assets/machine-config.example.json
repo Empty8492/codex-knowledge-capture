@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "activeProfile": "default",
+  "profiles": {
+    "default": {
+      "vaultPath": "D:\\Obsidian\\YourVault",
+      "inboxPath": "00_Inbox_收集箱",
+      "indexPath": "01_Dashboard_仪表盘/知识库导航.md",
+      "writeMode": "automatic_after_substantive_work"
+    }
+  }
+}

@@ -8,5 +8,5 @@
 - 高价值且已确认的结论若可能因任务中断丢失，应在验证后立即做项目层检查点，不必等到最终答复。
 - 实质性进展后更新 LOG；稳定结论进入主题笔记。不要把长结论、临时日志、源码或工程资产复制进 LOG。
 - 修正旧判断时明确记录原因和新结论，并在 LOG 留修订指针；不能静默覆盖。
-- 可能依赖通用经验的工作先按 Codex Home 下的 `knowledge-capture.json` 和 `.cairn/config.yaml` profile 解析并搜索 Obsidian；配置缺失时报告而不猜测路径。只有真正影响产出的笔记才写入 `cairn/Cited.md`。
+- 可能依赖通用经验的工作先按 Knowledge Capture 机器配置和 `.cairn/config.yaml` profile 解析并搜索 Obsidian；配置缺失时报告而不猜测路径。只有真正影响产出的笔记才写入 `cairn/Cited.md`。
 - 任务后解析 profile 的 `obsidianWriteMode`：`automatic_after_substantive_work` 自动毕业通过门槛且有实质新增的知识，`explicit_only` 等待用户明确授权，`disabled` 禁止写入。自动模式仍不得写入普通问答、未验证推测、重复结论或秘密值。

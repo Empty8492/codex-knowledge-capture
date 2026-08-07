@@ -6,7 +6,20 @@
       "vaultPath": "D:\\Obsidian\\YourVault",
       "inboxPath": "00_Inbox_收集箱",
       "indexPath": "01_Dashboard_仪表盘/知识库导航.md",
-      "writeMode": "automatic_after_substantive_work"
+      "writeMode": "explicit_only",
+      "sourceRoots": [
+        "D:\\Documents"
+      ],
+      "contentPaths": {
+        "project": "02_项目资料",
+        "technical": "03_技术资料",
+        "learning": "04_学习资料",
+        "business": "05_业务知识",
+        "troubleshooting": "06_故障案例",
+        "decision": "07_决策方案",
+        "agentWorkflow": "08_AI与工作流"
+      },
+      "rulesMirrorPath": "08_AI与工作流/全局 AGENTS.md"
     }
   }
 }

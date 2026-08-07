@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$Profile,
     [string]$ConfigPath
@@ -8,17 +8,23 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrWhiteSpace($ConfigPath)) {
-    $codexRoot = if (-not [string]::IsNullOrWhiteSpace($env:CODEX_HOME)) {
-        $env:CODEX_HOME
+    if (-not [string]::IsNullOrWhiteSpace($env:KNOWLEDGE_CAPTURE_CONFIG)) {
+        $ConfigPath = $env:KNOWLEDGE_CAPTURE_CONFIG
     }
     else {
-        Join-Path ([Environment]::GetFolderPath('UserProfile')) '.codex'
-    }
+        $knowledgeCaptureHome = if (-not [string]::IsNullOrWhiteSpace($env:KNOWLEDGE_CAPTURE_HOME)) {
+            $env:KNOWLEDGE_CAPTURE_HOME
+        }
+        else {
+            Join-Path ([Environment]::GetFolderPath('UserProfile')) '.knowledge-capture'
+        }
 
-    $ConfigPath = Join-Path $codexRoot 'knowledge-capture.json'
+        $ConfigPath = Join-Path $knowledgeCaptureHome 'knowledge-capture.json'
+    }
 }
 
-$resolvedConfigPath = [System.IO.Path]::GetFullPath($ConfigPath)
+$resolvedConfigPath = [System.IO.Path]::GetFullPath(
+    [Environment]::ExpandEnvironmentVariables($ConfigPath))
 if (-not (Test-Path -LiteralPath $resolvedConfigPath -PathType Leaf)) {
     throw "Knowledge Capture machine config was not found: $resolvedConfigPath"
 }
@@ -95,17 +101,68 @@ function Resolve-PathInsideVault {
     return $resolved
 }
 
-$inboxPath = Resolve-PathInsideVault -RelativePath ([string]$profileConfig.inboxPath) -Label 'inboxPath'
-$indexPath = Resolve-PathInsideVault -RelativePath ([string]$profileConfig.indexPath) -Label 'indexPath'
+$inboxRelativePath = [string]$profileConfig.inboxPath
+$indexRelativePath = [string]$profileConfig.indexPath
+$inboxPath = Resolve-PathInsideVault -RelativePath $inboxRelativePath -Label 'inboxPath'
+$indexPath = Resolve-PathInsideVault -RelativePath $indexRelativePath -Label 'indexPath'
+
+$defaultContentPaths = [ordered]@{
+    project = '02_项目资料'
+    technical = '03_技术资料'
+    learning = '04_学习资料'
+    business = '05_业务知识'
+    troubleshooting = '06_故障案例'
+    decision = '07_决策方案'
+    agentWorkflow = '08_AI与工作流'
+}
+$contentRelativePaths = [ordered]@{}
+$contentPaths = [ordered]@{}
+foreach ($key in $defaultContentPaths.Keys) {
+    $relativePath = if (
+        $null -ne $profileConfig.PSObject.Properties['contentPaths'] -and
+        $null -ne $profileConfig.contentPaths.PSObject.Properties[$key]
+    ) {
+        [string]$profileConfig.contentPaths.$key
+    }
+    else {
+        [string]$defaultContentPaths[$key]
+    }
+
+    $contentRelativePaths[$key] = $relativePath
+    $contentPaths[$key] = Resolve-PathInsideVault -RelativePath $relativePath -Label "contentPaths.$key"
+}
+
+$sourceRoots = @()
+if ($null -ne $profileConfig.PSObject.Properties['sourceRoots']) {
+    foreach ($sourceRoot in @($profileConfig.sourceRoots)) {
+        $expandedSourceRoot = [Environment]::ExpandEnvironmentVariables([string]$sourceRoot)
+        if (-not [System.IO.Path]::IsPathRooted($expandedSourceRoot)) {
+            throw "sourceRoots entries must be absolute: $expandedSourceRoot"
+        }
+        $sourceRoots += [System.IO.Path]::GetFullPath($expandedSourceRoot).TrimEnd('\', '/')
+    }
+}
+
+$rulesMirrorRelativePath = $null
+$rulesMirrorPath = $null
+if ($null -ne $profileConfig.PSObject.Properties['rulesMirrorPath']) {
+    $rulesMirrorRelativePath = [string]$profileConfig.rulesMirrorPath
+    $rulesMirrorPath = Resolve-PathInsideVault -RelativePath $rulesMirrorRelativePath -Label 'rulesMirrorPath'
+}
 
 [pscustomobject]@{
     configPath = $resolvedConfigPath
     profile = $profileName
     vaultPath = $vaultPath
-    inboxRelativePath = [string]$profileConfig.inboxPath
+    inboxRelativePath = $inboxRelativePath
     inboxPath = $inboxPath
-    indexRelativePath = [string]$profileConfig.indexPath
+    indexRelativePath = $indexRelativePath
     indexPath = $indexPath
     indexExists = Test-Path -LiteralPath $indexPath -PathType Leaf
     obsidianWriteMode = $writeMode
-} | ConvertTo-Json -Depth 4
+    sourceRoots = $sourceRoots
+    contentRelativePaths = [pscustomobject]$contentRelativePaths
+    contentPaths = [pscustomobject]$contentPaths
+    rulesMirrorRelativePath = $rulesMirrorRelativePath
+    rulesMirrorPath = $rulesMirrorPath
+} | ConvertTo-Json -Depth 6

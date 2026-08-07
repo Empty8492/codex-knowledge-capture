@@ -28,6 +28,7 @@ function Write-TestConfig {
     param(
         [AllowNull()][string]$WriteMode,
         [switch]$OmitWriteMode,
+        [switch]$OmitContentPaths,
         [switch]$UseEscapingContentPath
     )
 
@@ -45,8 +46,10 @@ function Write-TestConfig {
         inboxPath = 'Inbox'
         indexPath = 'Dashboard/index.md'
         sourceRoots = @($testRoot)
-        contentPaths = $contentPaths
         rulesMirrorPath = 'AgentWorkflow/global-rules.md'
+    }
+    if (-not $OmitContentPaths) {
+        $profile['contentPaths'] = $contentPaths
     }
     if (-not $OmitWriteMode) {
         $profile.writeMode = $WriteMode
@@ -81,6 +84,16 @@ try {
     Write-TestConfig -OmitWriteMode
     $legacy = & $resolver -ConfigPath $configPath | ConvertFrom-Json
     Assert-Equal 'explicit_only' $legacy.obsidianWriteMode 'legacy fallback mode'
+
+    Write-TestConfig -WriteMode 'explicit_only' -OmitContentPaths
+    $defaultPaths = & $resolver -ConfigPath $configPath | ConvertFrom-Json
+    Assert-Equal (Join-Path $vaultPath '02_Projects_项目资料') $defaultPaths.contentPaths.project 'default project path'
+    Assert-Equal (Join-Path $vaultPath '03_Technical_技术资料') $defaultPaths.contentPaths.technical 'default technical path'
+    Assert-Equal (Join-Path $vaultPath '04_Learning_学习资料') $defaultPaths.contentPaths.learning 'default learning path'
+    Assert-Equal (Join-Path $vaultPath '05_Business_业务知识') $defaultPaths.contentPaths.business 'default business path'
+    Assert-Equal (Join-Path $vaultPath '06_Troubleshooting_故障案例') $defaultPaths.contentPaths.troubleshooting 'default troubleshooting path'
+    Assert-Equal (Join-Path $vaultPath '07_Decisions_决策方案') $defaultPaths.contentPaths.decision 'default decision path'
+    Assert-Equal (Join-Path $vaultPath '08_AI_Workflows_AI与工作流') $defaultPaths.contentPaths.agentWorkflow 'default Agent workflow path'
 
     Write-TestConfig -WriteMode 'disabled'
     $disabled = & $resolver -ConfigPath $configPath | ConvertFrom-Json

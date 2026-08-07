@@ -124,18 +124,18 @@ Copy-Item `
 
 ## 五、建立 Vault 分类
 
-默认分类如下：
+默认分类如下。一级目录统一使用 `编号_English_中文` 命名；英文由多个词组成时用下划线连接：
 
 ```text
 00_Inbox_收集箱/
 01_Dashboard_仪表盘/
-02_项目资料/
-03_技术资料/
-04_学习资料/
-05_业务知识/
-06_故障案例/
-07_决策方案/
-08_AI与工作流/
+02_Projects_项目资料/
+03_Technical_技术资料/
+04_Learning_学习资料/
+05_Business_业务知识/
+06_Troubleshooting_故障案例/
+07_Decisions_决策方案/
+08_AI_Workflows_AI与工作流/
 ```
 
 技能会在确实需要写入时创建缺少的内容目录，但不会修改 `.obsidian`。建议先在 Obsidian 中确认这些目录符合你的使用习惯。
@@ -146,7 +146,7 @@ Copy-Item `
 - `origin_type: agent_runtime`：代码、测试、命令、运行结果或任务复盘；
 - `source`：具体资料名或具体 Agent 名称。
 
-因此，同一个 `03_技术资料` 中可以同时存在你的 Docker 手册和 Agent 验证出的 Docker 故障经验，但来源不会混淆。
+因此，同一个 `03_Technical_技术资料` 中可以同时存在你的 Docker 手册和 Agent 验证出的 Docker 故障经验，但来源不会混淆。
 
 ## 六、把规则接入 AGENTS.md
 
@@ -312,7 +312,7 @@ $knowledge-capture 把这些 Markdown 加入知识库，保留我的原有结构
 
 ```json
 {
-  "rulesMirrorPath": "08_AI与工作流/全局 AGENTS.md"
+  "rulesMirrorPath": "08_AI_Workflows_AI与工作流/全局 AGENTS.md"
 }
 ```
 

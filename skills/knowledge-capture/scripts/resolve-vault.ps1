@@ -107,13 +107,13 @@ $inboxPath = Resolve-PathInsideVault -RelativePath $inboxRelativePath -Label 'in
 $indexPath = Resolve-PathInsideVault -RelativePath $indexRelativePath -Label 'indexPath'
 
 $defaultContentPaths = [ordered]@{
-    project = '02_项目资料'
-    technical = '03_技术资料'
-    learning = '04_学习资料'
-    business = '05_业务知识'
-    troubleshooting = '06_故障案例'
-    decision = '07_决策方案'
-    agentWorkflow = '08_AI与工作流'
+    project = '02_Projects_项目资料'
+    technical = '03_Technical_技术资料'
+    learning = '04_Learning_学习资料'
+    business = '05_Business_业务知识'
+    troubleshooting = '06_Troubleshooting_故障案例'
+    decision = '07_Decisions_决策方案'
+    agentWorkflow = '08_AI_Workflows_AI与工作流'
 }
 $contentRelativePaths = [ordered]@{}
 $contentPaths = [ordered]@{}

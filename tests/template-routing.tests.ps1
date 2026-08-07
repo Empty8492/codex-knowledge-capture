@@ -81,13 +81,13 @@ if ($skill -notmatch 'business-domain\.md' -or $skill -notmatch 'agent-workflow\
 }
 
 $directories = @(
-    '02_项目资料',
-    '03_技术资料',
-    '04_学习资料',
-    '05_业务知识',
-    '06_故障案例',
-    '07_决策方案',
-    '08_AI与工作流'
+    '02_Projects_项目资料',
+    '03_Technical_技术资料',
+    '04_Learning_学习资料',
+    '05_Business_业务知识',
+    '06_Troubleshooting_故障案例',
+    '07_Decisions_决策方案',
+    '08_AI_Workflows_AI与工作流'
 )
 foreach ($directory in $directories) {
     if ($skill -notmatch [regex]::Escape($directory)) {

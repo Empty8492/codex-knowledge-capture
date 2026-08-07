@@ -39,15 +39,15 @@
 
 | 模板 | 主要问题 | 常见目标目录 |
 |---|---|---|
-| `troubleshooting.md` | 为什么坏、怎么修、怎样防复发 | `06_故障案例` |
-| `decision.md` | 为什么选择 A 而不是 B | `07_决策方案` |
-| `data-api-contract.md` | 数据、接口或 schema 的稳定契约是什么 | `03_技术资料` |
-| `operations.md` | 如何安全部署、运行、备份、恢复 | `03_技术资料` |
-| `project-handoff.md` | 项目现在到哪、下一步做什么 | `02_项目资料` |
-| `code-command.md` | 哪段代码或命令可独立复用 | `03_技术资料` |
-| `learning-concept.md` | 如何理解、记忆并应用知识 | `04_学习资料` |
-| `business-domain.md` | 业务规则、角色、口径和流程是什么 | `05_业务知识` |
-| `agent-workflow.md` | Agent 或工具流程如何执行和验收 | `08_AI与工作流` |
+| `troubleshooting.md` | 为什么坏、怎么修、怎样防复发 | `06_Troubleshooting_故障案例` |
+| `decision.md` | 为什么选择 A 而不是 B | `07_Decisions_决策方案` |
+| `data-api-contract.md` | 数据、接口或 schema 的稳定契约是什么 | `03_Technical_技术资料` |
+| `operations.md` | 如何安全部署、运行、备份、恢复 | `03_Technical_技术资料` |
+| `project-handoff.md` | 项目现在到哪、下一步做什么 | `02_Projects_项目资料` |
+| `code-command.md` | 哪段代码或命令可独立复用 | `03_Technical_技术资料` |
+| `learning-concept.md` | 如何理解、记忆并应用知识 | `04_Learning_学习资料` |
+| `business-domain.md` | 业务规则、角色、口径和流程是什么 | `05_Business_业务知识` |
+| `agent-workflow.md` | Agent 或工具流程如何执行和验收 | `08_AI_Workflows_AI与工作流` |
 | `source-digest.md` | 原资料主张了什么、证据在哪里 | 按资料用途选择 |
 | `source-conversion.md` | 如何近原文保留资料正文 | 按资料用途选择 |
 
